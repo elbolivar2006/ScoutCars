@@ -5,7 +5,8 @@ import Inicio from "./paginas/Inicio";
 import Productos from "./paginas/Productos";
 import Micuenta from "./paginas/Micuenta";
 import AgregarCarrito from "./components/AgregarCarrito";
-import Admin from "./paginas/Admin"; // O AdminPanel según cómo hayas nombrado tu archivo en páginas
+import Admin from "./paginas/Admin";
+import { getSession, clearSession, authApi } from "./services/api";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "./App.css";
 
@@ -14,11 +15,28 @@ function App() {
     return localStorage.getItem('vistaActual') || 'inicio';
   });
 
-  // Estado del carrito con persistencia en localStorage
+  const [usuario, setUsuario] = useState(() => {
+    const sesion = getSession();
+    return sesion ? sesion.usuario : null;
+  });
+
   const [elementosCarrito, setElementosCarrito] = useState(() => {
     const guardado = localStorage.getItem('elementosCarrito');
     return guardado ? JSON.parse(guardado) : [];
   });
+
+  // Verifica que el token siga vigente al recargar la página
+  useEffect(() => {
+    const sesion = getSession();
+    if (sesion?.accessToken) {
+      authApi.me()
+        .then((userActualizado) => setUsuario(userActualizado))
+        .catch(() => {
+          clearSession();
+          setUsuario(null);
+        });
+    }
+  }, []);
 
   useEffect(() => {
     localStorage.setItem('elementosCarrito', JSON.stringify(elementosCarrito));
@@ -29,11 +47,33 @@ function App() {
     localStorage.setItem('vistaActual', nuevaVista);
   };
 
-  // Lógica de manipulación del carrito
+  const manejarLoginExitoso = (authResponse) => {
+    setUsuario(authResponse.usuario);
+    if (authResponse.usuario.rol === 'ADMIN' || authResponse.usuario.rol === 'VENDEDOR') {
+      cambiarVistaYGuardar('admin');
+    } else {
+      cambiarVistaYGuardar('productos');
+    }
+  };
+
+  const manejarCerrarSesion = () => {
+    clearSession();
+    setUsuario(null);
+    cambiarVistaYGuardar('inicio');
+  };
+
   const manejarAgregarAlCarrito = (producto) => {
+    if (producto.stock !== undefined && producto.stock <= 0) {
+      alert('Este vehículo está temporalmente sin stock.');
+      return;
+    }
     setElementosCarrito((prev) => {
       const existe = prev.find((item) => item.id === producto.id);
       if (existe) {
+        if (producto.stock !== undefined && existe.cantidad + 1 > producto.stock) {
+          alert(`Solo hay ${producto.stock} unidades disponibles de ${producto.Nombre}.`);
+          return prev;
+        }
         return prev.map((item) =>
           item.id === producto.id ? { ...item, cantidad: item.cantidad + 1 } : item
         );
@@ -50,7 +90,16 @@ function App() {
   const manejarActualizarCantidad = (id, nuevaCantidad) => {
     if (nuevaCantidad < 1) return;
     setElementosCarrito((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, cantidad: nuevaCantidad } : item))
+      prev.map((item) => {
+        if (item.id === id) {
+          if (item.stock !== undefined && nuevaCantidad > item.stock) {
+            alert(`Stock máximo disponible: ${item.stock}`);
+            return item;
+          }
+          return { ...item, cantidad: nuevaCantidad };
+        }
+        return item;
+      })
     );
   };
 
@@ -64,17 +113,25 @@ function App() {
       <Navegacion 
         cambiarVista={cambiarVistaYGuardar} 
         vista={vista} 
-        totalItems={totalItems} 
+        totalItems={totalItems}
+        usuario={usuario}
+        alCerrarSesion={manejarCerrarSesion}
       />
 
-      {/* Vistas renderizadas según la navegación */}
       {vista === 'inicio' && (
         <Inicio 
-          alAgregar={manejarAgregarAlCarrito} cambiarVista={cambiarVistaYGuardar} 
+          alAgregar={manejarAgregarAlCarrito} 
+          cambiarVista={cambiarVistaYGuardar} 
         />
       )}
       {vista === 'productos' && <Productos alAgregar={manejarAgregarAlCarrito} />}
-      {vista === 'mi-cuenta' && <Micuenta />}
+      {vista === 'mi-cuenta' && (
+        <Micuenta 
+          usuario={usuario} 
+          alIniciarSesion={manejarLoginExitoso} 
+          alCerrarSesion={manejarCerrarSesion}
+        />
+      )}
       {vista === 'carrito' && (
         <AgregarCarrito
           elementosCarrito={elementosCarrito}
@@ -82,9 +139,17 @@ function App() {
           alActualizarCantidad={manejarActualizarCantidad}
           alVaciarCarrito={manejarVaciarCarrito}
           alSeguirComprando={() => cambiarVistaYGuardar('productos')}
+          usuario={usuario}
+          irALogin={() => cambiarVistaYGuardar('mi-cuenta')}
         />
       )}
-      {vista === 'admin' && <Admin elementosCarrito={elementosCarrito} cambiarVista={cambiarVistaYGuardar} />}
+      {vista === 'admin' && (
+        <Admin 
+          elementosCarrito={elementosCarrito} 
+          cambiarVista={cambiarVistaYGuardar}
+          usuario={usuario}
+        />
+      )}
     </div>
   );
 }

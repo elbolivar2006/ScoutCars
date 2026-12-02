@@ -1,8 +1,10 @@
 import React from 'react';
 
-function Navegacion({ cambiarVista, vista, totalItems = 0 }) {
+function Navegacion({ cambiarVista, vista, totalItems = 0, usuario = null, alCerrarSesion }) {
+  const puedeVerPanel = usuario && (usuario.rol === 'ADMIN' || usuario.rol === 'VENDEDOR');
+
   return (
-    <nav className="navegacion">
+    <nav className="navegacion d-flex flex-wrap align-items-center justify-content-center gap-2">
       <a 
         href="#inicio" 
         onClick={(e) => { e.preventDefault(); cambiarVista('inicio'); }}
@@ -24,7 +26,7 @@ function Navegacion({ cambiarVista, vista, totalItems = 0 }) {
         onClick={(e) => { e.preventDefault(); cambiarVista('mi-cuenta'); }}
         className={vista === 'mi-cuenta' ? 'active' : ''}
       >
-        Mi Cuenta
+        {usuario ? `👤 ${usuario.nombre} (${usuario.rol})` : 'Mi Cuenta'}
       </a>
 
       <a 
@@ -35,14 +37,25 @@ function Navegacion({ cambiarVista, vista, totalItems = 0 }) {
         🛒 Carrito {totalItems > 0 && <span className="badge bg-danger ms-1">{totalItems}</span>}
       </a>
 
-      {/* Enlace integrado para el Panel de Administración */}
-      <a 
-        href="#admin" 
-        onClick={(e) => { e.preventDefault(); cambiarVista('admin'); }}
-        className={vista === 'admin' ? 'active text-warning fw-bold' : 'text-warning'}
-      >
-         Admin
-      </a>
+      {puedeVerPanel && (
+        <a 
+          href="#admin" 
+          onClick={(e) => { e.preventDefault(); cambiarVista('admin'); }}
+          className={vista === 'admin' ? 'active text-warning fw-bold' : 'text-warning'}
+        >
+          {usuario.rol === 'ADMIN' ? '⚙️ Admin' : '📋 Panel Ventas'}
+        </a>
+      )}
+
+      {usuario && alCerrarSesion && (
+        <button 
+          type="button" 
+          onClick={alCerrarSesion}
+          className="btn btn-sm btn-outline-light ms-2"
+        >
+          Cerrar Sesión
+        </button>
+      )}
     </nav>
   );
 }
