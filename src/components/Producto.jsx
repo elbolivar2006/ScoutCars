@@ -2,7 +2,7 @@ import React from 'react';
 
 function Producto({ producto, onAddToCart }) {
   return (
-    <div className="card h-100 shadow-sm">
+    <article className="card h-100 shadow-sm">
       <img 
         src={producto.img} 
         className="card-img-top" 
@@ -24,7 +24,7 @@ function Producto({ producto, onAddToCart }) {
           Añadir al Carrito
         </button>
       </div>
-    </div>
+    </article>
   );
 }
 

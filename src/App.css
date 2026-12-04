@@ -473,3 +473,37 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* ===== Pie de página ===== */
+.pie-scoutcars {
+  background: linear-gradient(120deg, #080808, #450d12, #850f1b);
+  color: #f1f1f1;
+  border-top: 2px solid #a6a6a6;
+}
+
+.pie-scoutcars a {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.pie-scoutcars a:hover,
+.pie-scoutcars a:focus {
+  color: #ffc107;
+  text-decoration: underline;
+}
+
+.pie-titulo {
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.pie-scoutcars address {
+  font-style: normal;
+}
+
+.pie-separador {
+  border-color: rgba(255, 255, 255, 0.3);
+}

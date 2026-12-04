@@ -284,40 +284,40 @@ export default function Admin({ cambiarVista, usuario = null }) {
                   <div className="card-body">
                     <form onSubmit={handleProdSubmit} className="row g-3">
                       <div className="col-md-2">
-                        <label className="form-label">Código</label>
-                        <input type="text" className="form-control" placeholder="SC013" value={formProd.codigo} onChange={(e) => setFormProd({ ...formProd, codigo: e.target.value })} required minLength={3} />
+                        <label htmlFor="prod-codigo" className="form-label">Código</label>
+                        <input id="prod-codigo" autoComplete="off" type="text" className="form-control" placeholder="SC013" value={formProd.codigo} onChange={(e) => setFormProd({ ...formProd, codigo: e.target.value })} required minLength={3} />
                       </div>
                       <div className="col-md-4">
-                        <label className="form-label">Nombre / Modelo</label>
-                        <input type="text" className="form-control" value={formProd.Nombre} onChange={(e) => setFormProd({ ...formProd, Nombre: e.target.value })} required />
+                        <label htmlFor="prod-nombre" className="form-label">Nombre / Modelo</label>
+                        <input id="prod-nombre" autoComplete="off" type="text" className="form-control" value={formProd.Nombre} onChange={(e) => setFormProd({ ...formProd, Nombre: e.target.value })} required />
                       </div>
                       <div className="col-md-3">
-                        <label className="form-label">Categoría</label>
-                        <select className="form-select" value={formProd.categoriaId} onChange={(e) => setFormProd({ ...formProd, categoriaId: e.target.value })} required>
+                        <label htmlFor="prod-categoria" className="form-label">Categoría</label>
+                        <select id="prod-categoria" className="form-select" value={formProd.categoriaId} onChange={(e) => setFormProd({ ...formProd, categoriaId: e.target.value })} required>
                           {categorias.map((c) => (
                             <option key={c.id} value={c.id}>{c.nombre}</option>
                           ))}
                         </select>
                       </div>
                       <div className="col-md-3">
-                        <label className="form-label">Precio ($)</label>
-                        <input type="number" className="form-control" value={formProd.Precio} onChange={(e) => setFormProd({ ...formProd, Precio: e.target.value })} required min={0} />
+                        <label htmlFor="prod-precio" className="form-label">Precio ($)</label>
+                        <input id="prod-precio" autoComplete="off" type="number" className="form-control" value={formProd.Precio} onChange={(e) => setFormProd({ ...formProd, Precio: e.target.value })} required min={0} />
                       </div>
                       <div className="col-md-2">
-                        <label className="form-label">Stock</label>
-                        <input type="number" className="form-control" value={formProd.stock} onChange={(e) => setFormProd({ ...formProd, stock: e.target.value })} required min={0} />
+                        <label htmlFor="prod-stock" className="form-label">Stock</label>
+                        <input id="prod-stock" autoComplete="off" type="number" className="form-control" value={formProd.stock} onChange={(e) => setFormProd({ ...formProd, stock: e.target.value })} required min={0} />
                       </div>
                       <div className="col-md-2">
-                        <label className="form-label">Stock Crítico</label>
-                        <input type="number" className="form-control" value={formProd.stockCritico} onChange={(e) => setFormProd({ ...formProd, stockCritico: e.target.value })} required min={0} />
+                        <label htmlFor="prod-stock-critico" className="form-label">Stock Crítico</label>
+                        <input id="prod-stock-critico" autoComplete="off" type="number" className="form-control" value={formProd.stockCritico} onChange={(e) => setFormProd({ ...formProd, stockCritico: e.target.value })} required min={0} />
                       </div>
                       <div className="col-md-4">
-                        <label className="form-label">Imagen</label>
-                        <input type="text" className="form-control" value={formProd.img} onChange={(e) => setFormProd({ ...formProd, img: e.target.value })} />
+                        <label htmlFor="prod-img" className="form-label">Imagen</label>
+                        <input id="prod-img" autoComplete="off" type="text" className="form-control" value={formProd.img} onChange={(e) => setFormProd({ ...formProd, img: e.target.value })} />
                       </div>
                       <div className="col-md-4">
-                        <label className="form-label">Descripción</label>
-                        <input type="text" className="form-control" value={formProd.descripcion} onChange={(e) => setFormProd({ ...formProd, descripcion: e.target.value })} />
+                        <label htmlFor="prod-descripcion" className="form-label">Descripción</label>
+                        <input id="prod-descripcion" autoComplete="off" type="text" className="form-control" value={formProd.descripcion} onChange={(e) => setFormProd({ ...formProd, descripcion: e.target.value })} />
                       </div>
                       <div className="col-12 text-end">
                         {isEditingProd && (
@@ -338,7 +338,8 @@ export default function Admin({ cambiarVista, usuario = null }) {
                 <div className="card-header bg-white d-flex justify-content-between align-items-center py-3">
                   <h5 className="mb-0 fw-bold">Inventario de Autos a Escala</h5>
                   <input
-                    type="text"
+                    type="search"
+                    aria-label="Buscar vehículo por nombre o código"
                     className="form-control w-25"
                     placeholder="Buscar por nombre o código..."
                     value={searchTerm}
@@ -447,36 +448,36 @@ export default function Admin({ cambiarVista, usuario = null }) {
                 <div className="card-body">
                   <form onSubmit={handleUserSubmit} className="row g-3">
                     <div className="col-md-3">
-                      <label className="form-label">RUN</label>
-                      <input type="text" className="form-control" value={formUser.run} onChange={(e) => setFormUser({ ...formUser, run: e.target.value })} required />
+                      <label htmlFor="user-run" className="form-label">RUN</label>
+                      <input id="user-run" autoComplete="off" type="text" className="form-control" value={formUser.run} onChange={(e) => setFormUser({ ...formUser, run: e.target.value })} required />
                     </div>
                     <div className="col-md-3">
-                      <label className="form-label">Nombre</label>
-                      <input type="text" className="form-control" value={formUser.nombre} onChange={(e) => setFormUser({ ...formUser, nombre: e.target.value })} required />
+                      <label htmlFor="user-nombre" className="form-label">Nombre</label>
+                      <input id="user-nombre" autoComplete="off" type="text" className="form-control" value={formUser.nombre} onChange={(e) => setFormUser({ ...formUser, nombre: e.target.value })} required />
                     </div>
                     <div className="col-md-3">
-                      <label className="form-label">Apellidos</label>
-                      <input type="text" className="form-control" value={formUser.apellidos} onChange={(e) => setFormUser({ ...formUser, apellidos: e.target.value })} required />
+                      <label htmlFor="user-apellidos" className="form-label">Apellidos</label>
+                      <input id="user-apellidos" autoComplete="off" type="text" className="form-control" value={formUser.apellidos} onChange={(e) => setFormUser({ ...formUser, apellidos: e.target.value })} required />
                     </div>
                     <div className="col-md-3">
-                      <label className="form-label">Rol</label>
-                      <select className="form-select" value={formUser.rol} onChange={(e) => setFormUser({ ...formUser, rol: e.target.value })}>
+                      <label htmlFor="user-rol" className="form-label">Rol</label>
+                      <select id="user-rol" className="form-select" value={formUser.rol} onChange={(e) => setFormUser({ ...formUser, rol: e.target.value })}>
                         <option value="ADMIN">ADMIN</option>
                         <option value="VENDEDOR">VENDEDOR</option>
                         <option value="CLIENTE">CLIENTE</option>
                       </select>
                     </div>
                     <div className="col-md-4">
-                      <label className="form-label">Correo (@duoc.cl / @gmail.com)</label>
-                      <input type="email" className="form-control" value={formUser.correo} onChange={(e) => setFormUser({ ...formUser, correo: e.target.value })} required />
+                      <label htmlFor="user-correo" className="form-label">Correo (@duoc.cl / @gmail.com)</label>
+                      <input id="user-correo" autoComplete="off" type="email" className="form-control" value={formUser.correo} onChange={(e) => setFormUser({ ...formUser, correo: e.target.value })} required />
                     </div>
                     <div className="col-md-4">
-                      <label className="form-label">Contraseña {isEditingUser && '(dejar vacío para mantener)'}</label>
-                      <input type="password" className="form-control" value={formUser.password} onChange={(e) => setFormUser({ ...formUser, password: e.target.value })} required={!isEditingUser} />
+                      <label htmlFor="user-password" className="form-label">Contraseña {isEditingUser && '(dejar vacío para mantener)'}</label>
+                      <input id="user-password" autoComplete="new-password" type="password" className="form-control" value={formUser.password} onChange={(e) => setFormUser({ ...formUser, password: e.target.value })} required={!isEditingUser} />
                     </div>
                     <div className="col-md-4">
-                      <label className="form-label">Dirección</label>
-                      <input type="text" className="form-control" value={formUser.direccion} onChange={(e) => setFormUser({ ...formUser, direccion: e.target.value })} required />
+                      <label htmlFor="user-direccion" className="form-label">Dirección</label>
+                      <input id="user-direccion" autoComplete="off" type="text" className="form-control" value={formUser.direccion} onChange={(e) => setFormUser({ ...formUser, direccion: e.target.value })} required />
                     </div>
                     <div className="col-12 text-end">
                       {isEditingUser && (

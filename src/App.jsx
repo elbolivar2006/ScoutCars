@@ -10,6 +10,7 @@ import { getSession, clearSession, authApi } from "./services/api";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "./App.css";
 import { AvisosHost, mostrarAviso } from "./components/Avisos";
+import Footer from "./components/Footer";
 
 function App() {
   const [vista, setVista] = useState(() => {
@@ -152,6 +153,7 @@ function App() {
           usuario={usuario}
         />
       )}
+      <Footer cambiarVista={cambiarVistaYGuardar} />
     </div>
   );
 }

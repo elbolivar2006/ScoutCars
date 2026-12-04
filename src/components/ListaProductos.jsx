@@ -34,12 +34,14 @@ function ListaProductos({ onAddToCart, alAgregar }) {
   });
 
   return (
-    <div className="container my-4">
+    <section className="container my-4" aria-label="Catálogo de autos a escala">
       {/* Barra de búsqueda y filtro por categoría */}
       <div className="row g-2 mb-4 align-items-center">
         <div className="col-md-6">
+          <label htmlFor="buscar-producto" className="visually-hidden">Buscar modelo</label>
           <input
-            type="text"
+            id="buscar-producto"
+            type="search"
             className="form-control"
             placeholder="Buscar modelo de auto a escala..."
             value={busqueda}
@@ -47,7 +49,9 @@ function ListaProductos({ onAddToCart, alAgregar }) {
           />
         </div>
         <div className="col-md-6">
+          <label htmlFor="filtro-categoria" className="visually-hidden">Filtrar por categoría</label>
           <select
+            id="filtro-categoria"
             className="form-select"
             value={categoriaSeleccionada}
             onChange={(e) => setCategoriaSeleccionada(e.target.value)}
@@ -93,7 +97,7 @@ function ListaProductos({ onAddToCart, alAgregar }) {
           ))}
         </div>
       )}
-    </div>
+    </section>
   );
 }
 

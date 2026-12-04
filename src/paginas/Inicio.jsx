@@ -6,7 +6,7 @@ function Inicio({ alAgregar, cambiarVista }) {
   const destacados = products.slice(0, 4);
 
   return (
-    <div>
+    <main>
       {/* Banner Superior Horizontal */}
      <section
     className="text-dark text-center py-3 mb-2"
@@ -27,11 +27,11 @@ function Inicio({ alAgregar, cambiarVista }) {
 
 
 {/* 4 Productos Destacados */}
-      <div className="container mb-5">
+      <section className="container mb-5" aria-labelledby="titulo-destacados">
         <div className="contdestacados">
-          <h3 className="titulo-destacados mb-4">
+          <h2 id="titulo-destacados" className="titulo-destacados h3 mb-4">
             Productos Destacados
-          </h3>
+          </h2>
 
           <div className="row">
             {destacados.map((item) => (
@@ -44,8 +44,8 @@ function Inicio({ alAgregar, cambiarVista }) {
             ))}
           </div>
       </div>
-    </div>
-</div>
+    </section>
+</main>
 );
 }
 

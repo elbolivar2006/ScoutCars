@@ -208,8 +208,8 @@ function Micuenta({ usuario = null, alIniciarSesion, alCerrarSesion }) {
 
             <form onSubmit={validarLogin} noValidate>
               <div className="mb-3">
-                <label className="form-label">Correo electrónico</label>
-                <input
+                <label htmlFor="login-correo" className="form-label">Correo electrónico</label>
+                <input id="login-correo" autoComplete="email"
                   type="email"
                   className="form-control"
                   placeholder="Ingresa tu correo"
@@ -220,8 +220,8 @@ function Micuenta({ usuario = null, alIniciarSesion, alCerrarSesion }) {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Contraseña</label>
-                <input
+                <label htmlFor="login-password" className="form-label">Contraseña</label>
+                <input id="login-password" autoComplete="current-password"
                   type="password"
                   className="form-control"
                   placeholder="Ingresa tu contraseña"
@@ -259,8 +259,8 @@ function Micuenta({ usuario = null, alIniciarSesion, alCerrarSesion }) {
             <form onSubmit={validarRegistro} noValidate>
               <div className="row g-2">
                 <div className="col-md-4 mb-2">
-                  <label className="form-label">RUN (sin puntos ni guion)</label>
-                  <input
+                  <label htmlFor="reg-run" className="form-label">RUN (sin puntos ni guion)</label>
+                  <input id="reg-run" autoComplete="off"
                     type="text"
                     className="form-control"
                     placeholder="Ej: 19011022K"
@@ -271,8 +271,8 @@ function Micuenta({ usuario = null, alIniciarSesion, alCerrarSesion }) {
                 </div>
 
                 <div className="col-md-4 mb-2">
-                  <label className="form-label">Nombre</label>
-                  <input
+                  <label htmlFor="reg-nombre" className="form-label">Nombre</label>
+                  <input id="reg-nombre" autoComplete="given-name"
                     type="text"
                     className="form-control"
                     placeholder="Tu nombre"
@@ -283,8 +283,8 @@ function Micuenta({ usuario = null, alIniciarSesion, alCerrarSesion }) {
                 </div>
 
                 <div className="col-md-4 mb-2">
-                  <label className="form-label">Apellidos</label>
-                  <input
+                  <label htmlFor="reg-apellidos" className="form-label">Apellidos</label>
+                  <input id="reg-apellidos" autoComplete="family-name"
                     type="text"
                     className="form-control"
                     placeholder="Tus apellidos"
@@ -297,8 +297,8 @@ function Micuenta({ usuario = null, alIniciarSesion, alCerrarSesion }) {
 
               <div className="row g-2">
                 <div className="col-md-6 mb-2">
-                  <label className="form-label">Correo electrónico</label>
-                  <input
+                  <label htmlFor="reg-correo" className="form-label">Correo electrónico</label>
+                  <input id="reg-correo" autoComplete="email"
                     type="email"
                     className="form-control"
                     placeholder="usuario@duoc.cl o @gmail.com"
@@ -309,8 +309,8 @@ function Micuenta({ usuario = null, alIniciarSesion, alCerrarSesion }) {
                 </div>
 
                 <div className="col-md-6 mb-2">
-                  <label className="form-label">Teléfono</label>
-                  <input
+                  <label htmlFor="reg-telefono" className="form-label">Teléfono</label>
+                  <input id="reg-telefono" autoComplete="tel"
                     type="tel"
                     className="form-control"
                     placeholder="Ej: 912345678"
@@ -323,8 +323,8 @@ function Micuenta({ usuario = null, alIniciarSesion, alCerrarSesion }) {
 
               <div className="row g-2">
                 <div className="col-md-6 mb-2">
-                  <label className="form-label">Región</label>
-                  <select
+                  <label htmlFor="reg-region" className="form-label">Región</label>
+                  <select id="reg-region" autoComplete="address-level1"
                     className="form-select"
                     value={region}
                     onChange={(e) => handleRegionChange(e.target.value)}
@@ -336,8 +336,8 @@ function Micuenta({ usuario = null, alIniciarSesion, alCerrarSesion }) {
                 </div>
 
                 <div className="col-md-6 mb-2">
-                  <label className="form-label">Comuna</label>
-                  <select
+                  <label htmlFor="reg-comuna" className="form-label">Comuna</label>
+                  <select id="reg-comuna" autoComplete="address-level2"
                     className="form-select"
                     value={comuna}
                     onChange={(e) => setComuna(e.target.value)}
@@ -350,8 +350,8 @@ function Micuenta({ usuario = null, alIniciarSesion, alCerrarSesion }) {
               </div>
 
               <div className="mb-2">
-                <label className="form-label">Dirección</label>
-                <input
+                <label htmlFor="reg-direccion" className="form-label">Dirección</label>
+                <input id="reg-direccion" autoComplete="street-address"
                   type="text"
                   className="form-control"
                   placeholder="Calle, número y departamento"
@@ -362,8 +362,8 @@ function Micuenta({ usuario = null, alIniciarSesion, alCerrarSesion }) {
               </div>
 
               <div className="mb-3">
-                <label className="form-label">Contraseña</label>
-                <input
+                <label htmlFor="reg-password" className="form-label">Contraseña</label>
+                <input id="reg-password" autoComplete="new-password"
                   type="password"
                   className="form-control"
                   placeholder="Entre 4 y 20 caracteres"
