@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { products as productsIniciales } from '../components/ListaProductos'; // Importa tus productos reales
 import 'bootstrap/dist/css/bootstrap.min.css';
+import { confirmar } from './Avisos';
 
 export default function Admin({ elementosCarrito = [] }) {
   // Sincronizamos el inventario con localStorage para que persista al agregarlo desde el admin o la tienda
@@ -45,8 +46,8 @@ export default function Admin({ elementosCarrito = [] }) {
     setIsEditing(true);
   };
 
-  const handleDelete = (id) => {
-    if (window.confirm('¿Estás seguro de eliminar este auto a escala del catálogo?')) {
+  const handleDelete = async (id) => {
+    if (await confirmar('¿Estás seguro de eliminar este auto a escala del catálogo?')) {
       setProductos(productos.filter(p => p.id !== id));
     }
   };

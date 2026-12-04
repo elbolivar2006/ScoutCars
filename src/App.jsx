@@ -9,6 +9,7 @@ import Admin from "./paginas/Admin";
 import { getSession, clearSession, authApi } from "./services/api";
 import 'bootstrap/dist/css/bootstrap.min.css';
 import "./App.css";
+import { AvisosHost, mostrarAviso } from "./components/Avisos";
 
 function App() {
   const [vista, setVista] = useState(() => {
@@ -64,14 +65,14 @@ function App() {
 
   const manejarAgregarAlCarrito = (producto) => {
     if (producto.stock !== undefined && producto.stock <= 0) {
-      alert('Este vehículo está temporalmente sin stock.');
+      mostrarAviso('Este vehículo está temporalmente sin stock.', 'error');
       return;
     }
     setElementosCarrito((prev) => {
       const existe = prev.find((item) => item.id === producto.id);
       if (existe) {
         if (producto.stock !== undefined && existe.cantidad + 1 > producto.stock) {
-          alert(`Solo hay ${producto.stock} unidades disponibles de ${producto.Nombre}.`);
+          mostrarAviso(`Solo hay ${producto.stock} unidades disponibles de ${producto.Nombre}.`, 'error');
           return prev;
         }
         return prev.map((item) =>
@@ -80,7 +81,7 @@ function App() {
       }
       return [...prev, { ...producto, cantidad: 1 }];
     });
-    alert(`¡${producto.Nombre || producto.nombre} agregado al carrito!`);
+    mostrarAviso(`¡${producto.Nombre || producto.nombre} agregado al carrito!`, 'exito');
   };
 
   const manejarEliminarDelCarrito = (id) => {
@@ -93,7 +94,7 @@ function App() {
       prev.map((item) => {
         if (item.id === id) {
           if (item.stock !== undefined && nuevaCantidad > item.stock) {
-            alert(`Stock máximo disponible: ${item.stock}`);
+            mostrarAviso(`Stock máximo disponible: ${item.stock}`, 'error');
             return item;
           }
           return { ...item, cantidad: nuevaCantidad };
@@ -109,6 +110,7 @@ function App() {
 
   return (
     <div>
+      <AvisosHost />
       <Encabezado />
       <Navegacion 
         cambiarVista={cambiarVistaYGuardar} 

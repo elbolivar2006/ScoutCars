@@ -390,3 +390,86 @@
 .sidebar a:hover {
   color: #e10600 !important;
 }
+/* ===== Avisos propios de ScoutCars (reemplazan alert/confirm del navegador) ===== */
+.aviso-fondo {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  animation: aviso-aparecer 0.15s ease-out;
+}
+
+.aviso-caja {
+  width: min(420px, 92vw);
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  border-top: 4px solid #850f1b;
+}
+
+.aviso-encabezado {
+  background: linear-gradient(120deg, #080808, #450d12, #850f1b);
+  padding: 10px 16px;
+  text-align: center;
+}
+
+.aviso-marca {
+  color: #ffffff;
+  font-weight: bold;
+  letter-spacing: 2px;
+  font-size: 18px;
+}
+
+.aviso-cuerpo {
+  padding: 20px 24px 8px;
+  text-align: center;
+}
+
+.aviso-icono {
+  font-size: 36px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.aviso-titulo {
+  color: #850f1b;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+
+.aviso-mensaje {
+  color: #222222;
+  margin-bottom: 0;
+}
+
+.aviso-botones {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 24px 20px;
+}
+
+.aviso-btn-aceptar {
+  background: #850f1b;
+  color: #ffffff;
+  font-weight: bold;
+  min-width: 120px;
+}
+
+.aviso-btn-aceptar:hover,
+.aviso-btn-aceptar:focus {
+  background: #450d12;
+  color: #ffffff;
+}
+
+.aviso-error { border-top-color: #dc3545; }
+.aviso-exito { border-top-color: #198754; }
+
+@keyframes aviso-aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

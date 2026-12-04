@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { catalogoApi } from '../services/api';
+import { mostrarAviso } from './Avisos';
 
 function AgregarCarrito({ 
   elementosCarrito, 
@@ -28,7 +29,7 @@ function AgregarCarrito({
     setErrorCompra('');
 
     if (!usuario) {
-      alert('Debes iniciar sesión en "Mi Cuenta" para confirmar tu compra y emitir la boleta.');
+      mostrarAviso('Debes iniciar sesión en "Mi Cuenta" para confirmar tu compra y emitir la boleta.', 'info');
       if (irALogin) irALogin();
       return;
     }

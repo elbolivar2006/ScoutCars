@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { catalogoApi, authApi } from '../services/api';
 import 'bootstrap/dist/css/bootstrap.min.css';
+import { mostrarAviso, confirmar } from '../components/Avisos';
 
 export default function Admin({ cambiarVista, usuario = null }) {
   const [tab, setTab] = useState('productos');
@@ -121,7 +122,7 @@ export default function Admin({ cambiarVista, usuario = null }) {
       });
       cargarDatos();
     } catch (err) {
-      alert(err.message);
+      mostrarAviso(err.message, 'error');
     }
   };
 
@@ -141,12 +142,12 @@ export default function Admin({ cambiarVista, usuario = null }) {
   };
 
   const handleDeleteProd = async (id) => {
-    if (!window.confirm('¿Eliminar este vehículo de la base de datos?')) return;
+    if (!(await confirmar('¿Eliminar este vehículo de la base de datos?'))) return;
     try {
       await catalogoApi.eliminarProducto(id);
       cargarDatos();
     } catch (err) {
-      alert(err.message);
+      mostrarAviso(err.message, 'error');
     }
   };
 
@@ -167,7 +168,7 @@ export default function Admin({ cambiarVista, usuario = null }) {
       });
       cargarDatos();
     } catch (err) {
-      alert(err.message);
+      mostrarAviso(err.message, 'error');
     }
   };
 
@@ -177,12 +178,12 @@ export default function Admin({ cambiarVista, usuario = null }) {
   };
 
   const handleDeleteUser = async (id) => {
-    if (!window.confirm('¿Eliminar este usuario del sistema?')) return;
+    if (!(await confirmar('¿Eliminar este usuario del sistema?'))) return;
     try {
       await authApi.eliminarUsuario(id);
       cargarDatos();
     } catch (err) {
-      alert(err.message);
+      mostrarAviso(err.message, 'error');
     }
   };
 

@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { authApi, saveSession, catalogoApi } from "../services/api";
+import { mostrarAviso } from "../components/Avisos";
 
 const REGIONES_COMUNAS = {
   "Región Metropolitana de Santiago": ["Santiago", "San Miguel", "La Cisterna", "Providencia", "Las Condes", "Maipú", "Puente Alto"],
@@ -128,7 +129,7 @@ function Micuenta({ usuario = null, alIniciarSesion, alCerrarSesion }) {
         direccion: direccion.trim()
       });
       saveSession(authData);
-      alert("¡Cuenta creada exitosamente! Sesión iniciada.");
+      mostrarAviso("¡Cuenta creada exitosamente! Sesión iniciada.", "exito");
       if (alIniciarSesion) alIniciarSesion(authData);
     } catch (err) {
       setMensajeRegistroError(err.message || "No se pudo completar el registro");
