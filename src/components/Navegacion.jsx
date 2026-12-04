@@ -26,7 +26,7 @@ function Navegacion({ cambiarVista, vista, totalItems = 0, usuario = null, alCer
         onClick={(e) => { e.preventDefault(); cambiarVista('mi-cuenta'); }}
         className={vista === 'mi-cuenta' ? 'active' : ''}
       >
-        {usuario ? `👤 ${usuario.nombre} (${usuario.rol})` : 'Mi Cuenta'}
+        {usuario ? `👤 ${usuario.nombre}` : 'Mi Cuenta'}
       </a>
 
       <a 

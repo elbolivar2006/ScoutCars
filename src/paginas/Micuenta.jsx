@@ -9,6 +9,8 @@ const REGIONES_COMUNAS = {
   "Región de La Araucanía": ["Temuco", "Padre Las Casas", "Villarrica"]
 };
 
+const REGEX_SOLO_LETRAS = /^[A-Za-zÁÉÍÓÚáéíóúÑñÜü\s'-]+$/;
+
 function validarRunChileno(run) {
   const limpio = run.trim().toUpperCase();
   if (!/^[0-9]{7,8}[0-9K]$/.test(limpio)) return false;
@@ -79,7 +81,7 @@ function Micuenta({ usuario = null, alIniciarSesion, alCerrarSesion }) {
       saveSession(authData);
       if (alIniciarSesion) alIniciarSesion(authData);
     } catch (err) {
-      setMensajeLoginError(err.message || "Error al iniciar sesión");
+      setMensajeLoginError("Usuario o contraseña incorrectos");
     }
   }
 
@@ -95,8 +97,17 @@ function Micuenta({ usuario = null, alIniciarSesion, alCerrarSesion }) {
       nuevosErrores.run = "RUN inválido (sin puntos ni guion, ej: 19011022K)";
     }
 
-    if (!nombre.trim()) nuevosErrores.nombre = "El nombre es obligatorio";
-    if (!apellidos.trim()) nuevosErrores.apellidos = "Los apellidos son obligatorios";
+    if (!nombre.trim()) {
+      nuevosErrores.nombre = "El nombre es obligatorio";
+    } else if (!REGEX_SOLO_LETRAS.test(nombre.trim())) {
+      nuevosErrores.nombre = "El nombre solo puede contener letras";
+    }
+
+    if (!apellidos.trim()) {
+      nuevosErrores.apellidos = "Los apellidos son obligatorios";
+    } else if (!REGEX_SOLO_LETRAS.test(apellidos.trim())) {
+      nuevosErrores.apellidos = "Los apellidos solo pueden contener letras";
+    }
     if (!telefono.trim()) nuevosErrores.telefono = "El teléfono es obligatorio";
 
     if (!correoRegistro.trim()) {

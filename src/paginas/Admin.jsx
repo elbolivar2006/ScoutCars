@@ -204,7 +204,7 @@ export default function Admin({ cambiarVista, usuario = null }) {
             {esAdmin ? 'ScoutCars Admin' : 'Panel Vendedor'}
           </h4>
           <p className="text-center small text-light mb-2">
-            {usuario.nombre} ({usuario.rol})
+            {usuario.nombre}
           </p>
           <hr className="bg-secondary" />
           <ul className="nav flex-column">
